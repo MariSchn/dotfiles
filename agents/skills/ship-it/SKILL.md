@@ -1,11 +1,11 @@
 ---
-name: ship
-description: Take finished, approved work from the working tree to main - commit, open a PR, run a fresh-context review, fix what's real, wait for CI, merge, clean up and run the project's post-merge steps. Use when the user runs /ship or says things like "looks good, open the PR and merge", "review, merge and clean up".
+name: ship-it
+description: Take finished, approved work from the working tree to main - commit, open a PR, run a fresh-context review, fix what's real, wait for CI, merge, clean up and run the project's post-merge steps. Use when the user runs /ship-it or says things like "looks good, open the PR and merge", "review, merge and clean up".
 ---
 
-# Ship
+# Ship it
 
-Use this for `/ship`, `$ship` or "looks good, get it on main". Do every step without asking unless I said to stop earlier (e.g. "open the PR, I'll merge" or "don't merge yet").
+Use this for `/ship-it`, `$ship-it` or "looks good, get it on main". Do every step without asking unless I said to stop earlier (e.g. "open the PR, I'll merge" or "don't merge yet").
 
 ## 1. Commit and open the PR
 
