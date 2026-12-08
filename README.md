@@ -30,6 +30,8 @@ Agent instructions, skills and editor settings are symlinked into this repo, so 
 
 `agents/AGENTS.md` is linked to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/config/AGENTS.md`, and each skill to `~/.claude/skills/`, `~/.agents/skills/` and `~/.gemini/config/skills/`.
 
+`--video` (on `install-agents.sh` or `install.sh`) also installs what the `explainer-video` skill needs: the pinned [HyperFrames](https://github.com/heygen-com/hyperframes) CLI (npm), its agent skills, and a Kokoro TTS venv in `~/.local/share/kokoro-tts` (uv).
+
 `agents/mcp.json` lists local MCP servers in the usual `mcpServers` format. It is copied to `~/.gemini/config/mcp_config.json`, and each server is added to Claude Code (user scope) and Codex with their `mcp add` commands; existing servers with the same name are skipped unless `--force`.
 
 Extensions:

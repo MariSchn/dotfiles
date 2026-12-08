@@ -3,6 +3,7 @@ backups="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 dry=0
 force=0
 keep_backup=1
+video=0
 
 parse_args() {
   for arg in "$@"; do
@@ -10,6 +11,7 @@ parse_args() {
       --dry|-n)    dry=1 ;;
       --force|-f)  force=1 ;;
       --no-backup) keep_backup=0 ;;
+      --video)     video=1 ;;
       *)           echo "unknown argument: $arg" >&2; exit 2 ;;
     esac
   done

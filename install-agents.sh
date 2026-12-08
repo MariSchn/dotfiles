@@ -68,3 +68,35 @@ for name in $(jq -r '.mcpServers | keys[]' "$mcp"); do
   fi
   add_mcp codex "$name" codex mcp add "$name" "${codex_args[@]}"
 done
+
+if [ "$video" -eq 1 ]; then
+  echo "=== video (explainer-video skill) ==="
+  hyperframes_version=0.10.21
+  tts_venv="$HOME/.local/share/kokoro-tts"
+
+  if [ "$(hyperframes --version 2>/dev/null)" = "$hyperframes_version" ]; then
+    echo "  ok       hyperframes $hyperframes_version"
+  elif [ "$dry" -eq 1 ]; then
+    echo "  would install  hyperframes $hyperframes_version"
+  else
+    npm install -g "hyperframes@$hyperframes_version" >/dev/null
+    echo "  installed  hyperframes $hyperframes_version"
+  fi
+
+  if "$tts_venv/bin/python" -c "import kokoro_onnx, soundfile" 2>/dev/null; then
+    echo "  ok       $tts_venv"
+  elif [ "$dry" -eq 1 ]; then
+    echo "  would create  $tts_venv"
+  else
+    uv venv -q --clear --python 3.12 "$tts_venv"
+    uv pip install -q --python "$tts_venv/bin/python" kokoro-onnx soundfile
+    echo "  created  $tts_venv"
+  fi
+
+  if [ "$dry" -eq 1 ]; then
+    echo "  would update  hyperframes skills"
+  else
+    hyperframes skills update >/dev/null
+    echo "  updated  hyperframes skills"
+  fi
+fi
