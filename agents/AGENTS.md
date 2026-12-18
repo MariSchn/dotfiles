@@ -28,6 +28,7 @@ When I say I'm unfamiliar with something, explain things as we go:
 - Don't over-check: no `None` checks, `.get(..., {})` fallbacks or `try`/`except` for cases the types or callers already rule out.
 - No hacky workarounds. If blocked, stop and give me the options.
 - Before reporting work as done, run it the way it will be used (start the app, call the endpoint, open the UI), not just the tests. For refactors, check that outputs match the old code on the smallest run that shows it. Say in the opening summary what you verified and what you couldn't run.
+- After changing code, list the decisions you made that I didn't specify, one line each with the reason: defaults and hyperparameters, preprocessing, edge-case handling, how you read an ambiguous request. Leave out trivial ones like naming, and skip the list when there are none.
 
 ## Running tasks
 
