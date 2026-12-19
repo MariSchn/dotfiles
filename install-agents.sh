@@ -6,9 +6,12 @@ parse_args "$@"
 
 echo "=== agents ==="
 
+pi_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+
 link_path "$repo/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 link_path "$repo/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 link_path "$repo/agents/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
+link_path "$repo/agents/AGENTS.md" "$pi_dir/AGENTS.md"
 
 real_dir "$HOME/.agents/skills"
 real_dir "$HOME/.claude/skills"
@@ -24,6 +27,7 @@ done
 mcp="$repo/agents/mcp.json"
 
 install_path "$mcp" "$HOME/.gemini/config/mcp_config.json"
+install_path "$mcp" "$pi_dir/mcp.json"
 
 add_mcp() {
   local cli="$1" name="$2"
