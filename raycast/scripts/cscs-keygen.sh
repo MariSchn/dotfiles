@@ -7,4 +7,4 @@
 
 set -euo pipefail
 
-"$HOME/.local/bin/cscs-key" sign -f "$HOME/.ssh/cscs-key-smarian"
+"$HOME/.local/bin/cscs-key" sign -f "$HOME/.ssh/cscs-key"
